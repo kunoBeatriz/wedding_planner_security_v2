@@ -1,0 +1,62 @@
+<div class="wrap">
+  <section class="form">
+    <h2>{{ selectedId() ? 'Editar invitado' : 'Nuevo invitado' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <label>Nombre<input formControlName="name" placeholder="Nombre" /></label>
+        <label>Mesa<input type="number" formControlName="table_number" /></label>
+        <label>Lado
+          <select formControlName="side">
+            <option value="novio">novio</option>
+            <option value="novia">novia</option>
+            <option value="otro">otro</option>
+          </select>
+        </label>
+        <label>Obsequio<input formControlName="obsequio" /></label>
+        <label>Cerveza<input formControlName="cerveza" /></label>
+        <label>Dinero<input type="number" step="0.01" formControlName="dinero" /></label>
+        <label>Presente<input formControlName="presente" /></label>
+      </div>
+      <div class="actions">
+        <button type="submit">{{ selectedId() ? 'Actualizar' : 'Crear' }}</button>
+        <button type="button" (click)="reset()">Limpiar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="list">
+    <h2>Invitados</h2>
+    <div *ngIf="loading()">Cargando...</div>
+    <table *ngIf="!loading()">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Mesa</th>
+          <th>Lado</th>
+          <th>Obsequio</th>
+          <th>Cerveza</th>
+          <th>Dinero</th>
+          <th>Presente</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let g of filtered()">
+          <td>{{g.id}}</td>
+          <td>{{g.name}}</td>
+          <td>{{g.table_number}}</td>
+          <td>{{g.side}}</td>
+          <td>{{g.obsequio || '-'}}</td>
+          <td>{{g.cerveza || '-'}}</td>
+          <td>{{g.dinero ?? '-'}}</td>
+          <td>{{g.presente || '-'}}</td>
+          <td>
+            <button (click)="edit(g)">Editar</button>
+            <button (click)="remove(g.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

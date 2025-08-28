@@ -1,0 +1,15 @@
+<div class="card">
+  <h2>Iniciar sesión</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Usuario</label>
+    <input type="text" formControlName="username" placeholder="usuario" />
+
+    <label>Contraseña</label>
+    <input type="password" formControlName="password" placeholder="••••••" />
+
+    <button type="submit" [disabled]="loading || form.invalid">Entrar</button>
+    <button type="button" (click)="makeDemo()" [disabled]="loading">Crear demo</button>
+
+    <p class="error" *ngIf="error">{{error}}</p>
+  </form>
+</div>
